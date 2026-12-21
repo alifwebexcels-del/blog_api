@@ -2,7 +2,9 @@ const express = require("express");
 const app = express();
 
 const userRouter = require("./routes/user.routes");
-const postRouter = require("./routes/post.routes");
+const userRoutes = require("./routes/post.routes");
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
   return res.status(200).json({
@@ -10,7 +12,7 @@ app.get("/", (req, res) => {
   });
 });
 
-app.use("/posts", postRouter);
-app.use("/users", userRouter);
+app.use("/posts", postRoutes);
+app.use("/users", userRoutes);
 
 module.exports = { app };

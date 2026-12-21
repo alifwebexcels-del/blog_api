@@ -1,17 +1,17 @@
 const express = require("express");
 
-const userRouter = express.Router();
+const userRoutes = express.Router();
 
-userRouter.get("/", (req, res) => {
+userRoutes.get("/", (req, res) => {
   return res.status(200).json({
     message: "This is USER route",
   });
 });
 
-userRouter.get("/:id", (req, res) => {
+userRoutes.get("/:id", (req, res) => {
   return res.status(200).json({
     message: `This is single POST route => ${req.params?.id}`,
   });
 });
 
-module.exports = userRouter;
+module.exports = userRoutes;
