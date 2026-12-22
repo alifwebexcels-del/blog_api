@@ -2,16 +2,22 @@ const express = require("express");
 
 const userRoutes = express.Router();
 
-userRoutes.get("/", (req, res) => {
-  return res.status(200).json({
-    message: "This is USER route",
-  });
-});
+const {
+  getAllUsers,
+  getUserById,
+  createUser,
+  updateUser,
+  deleteUser,
+} = require("../controllers/user.controller");
 
-userRoutes.get("/:id", (req, res) => {
-  return res.status(200).json({
-    message: `This is single POST route => ${req.params?.id}`,
-  });
-});
+//! GET REQUESTS
+userRoutes.get("/", getAllUsers);
+userRoutes.get("/:id", getUserById);
+//! POST REQUESTS
+userRoutes.post("/", createUser);
+//! PUT REQUESTS
+userRoutes.put("/:id", updateUser);
+//! DELETE REQUESTS
+userRoutes.delete("/:id", deleteUser);
 
 module.exports = userRoutes;

@@ -1,26 +1,23 @@
 const express = require("express");
 
+const {
+  getAllPosts,
+  getPostById,
+  createPost,
+  updatePost,
+  deletePost,
+} = require("../controllers/post.controller");
+
 const postRoutes = express.Router();
 
-postRoutes.use((req, res, next) => {
-  const method = req.method;
-  const url = req.originalUrl;
-  const now = new Date().toISOString();
-  console.log(`${now} => ${method} => ${url}`);
-  next();
-});
-
-postRoutes.get("/", (req, res) => {
-  return res.status(200).json({
-    message: "This is POST route",
-  });
-});
-
-postRoutes.get("/:id", (req, res) => {
-  return res.status(200).json({
-    message: `This is single POST route => ${req.params?.id}`,
-  });
-});
-
+//! GET REQUESTS
+postRoutes.get("/", getAllPosts);
+postRoutes.get("/:id", getPostById);
+//! POST REQUESTS
+postRoutes.post("/", createPost);
+//! PUT REQUESTS
+postRoutes.put("/:id", updatePost);
+//! DELETE REQUESTS
+postRoutes.delete("/:id", deletePost);
 
 module.exports = postRoutes;
