@@ -1,7 +1,5 @@
 const express = require("express");
 
-const userRoutes = express.Router();
-
 const {
   getAllUsers,
   getUserById,
@@ -9,6 +7,8 @@ const {
   updateUser,
   deleteUser,
 } = require("../controllers/user.controller");
+  
+const userRoutes = express.Router();
 
 //! GET REQUESTS
 userRoutes.get("/", getAllUsers);
