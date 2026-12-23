@@ -3,6 +3,7 @@ const {
   getPostById: getPost,
   editPostById,
   deletePostById,
+  createPost: createNewPost,
 } = require("../services/post.service");
 
 async function getAllPosts(req, res, next) {
@@ -13,7 +14,6 @@ async function getAllPosts(req, res, next) {
       data: data,
     });
   } catch (error) {
-    console.log(error);
     next(error);
   }
 }
@@ -36,15 +36,49 @@ async function getPostById(req, res, next) {
       data: requestedPost,
     });
   } catch (error) {
-    console.log(error);
     next(error);
   }
 }
 
-async function createPost(req, res) {
-  return res
-    .status(200)
-    .json({ message: "This is create posts controller function." });
+async function createPost(req, res, next) {
+  try {
+    const { authorId, title, body } = req.body ?? {};
+    const parsedAuthorId = Number(authorId);
+
+    if (!Number.isSafeInteger(parsedAuthorId) || parsedAuthorId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "AuthorId must be an positive integer",
+      });
+    }
+
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof body !== "string" ||
+      !body.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Title and body must be non-empty strings",
+      });
+    }
+
+    const postData = {
+      authorId: parsedAuthorId,
+      title: title.trim(),
+      body: body.trim(),
+    };
+
+    const createdPost = await createNewPost(postData);
+
+    return res.status(201).json({
+      success: true,
+      data: createdPost,
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
 async function updatePost(req, res, next) {

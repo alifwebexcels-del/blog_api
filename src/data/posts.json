@@ -3,6 +3,7 @@
     "id": 1,
     "title": "Getting Started with Node.js and Express REST APIs",
     "body": "Building a REST API with Node.js and Express starts with structuring your routes, middleware, and error handlers cleanly. Separating concerns early makes your backend much easier to scale and debug as your application grows.",
+    "image": null,
     "authorId": 1,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -11,6 +12,7 @@
     "id": 2,
     "title": "Why Semantic HTML Still Matters for Modern Web Apps",
     "body": "Even in component-driven frameworks like React, using proper tags like <article>, <nav>, and <main> improves accessibility, screen reader support, and search engine visibility without adding any extra bundle size.",
+    "image": null,
     "authorId": 2,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -19,6 +21,7 @@
     "id": 3,
     "title": "Managing Complex State with useReducer and Context",
     "body": "When useState starts feeling cluttered with multiple related state updates, pairing useReducer with the Context API gives you predictable, centralized state logic without needing to pull in a heavy external library.",
+    "image": null,
     "authorId": 3,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -27,6 +30,7 @@
     "id": 4,
     "title": "Practical Tips for Faster CSS Layouts with Grid and Flexbox",
     "body": "Use Flexbox when aligning items along a single axis like navbars or button groups, and reach for CSS Grid when you need true two-dimensional control over rows and columns. Combining both keeps your stylesheets lean and maintainable.",
+    "image": null,
     "authorId": 4,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -35,6 +39,7 @@
     "id": 5,
     "title": "Understanding HTTP Status Codes in Backend Development => { Updated }",
     "body": "Returning accurate status codes—like 201 for created resources, 400 for bad input, 404 for missing records, and 500 for server errors—helps frontend clients handle responses predictably and simplifies API debugging.",
+    "image": null,
     "authorId": 5,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T07:06:18.896Z"
@@ -43,6 +48,7 @@
     "id": 6,
     "title": "Using Environment Variables Safely in Your Projects",
     "body": "Keep API keys, database URLs, and port numbers out of your source code by storing them in a .env file. Always add .env to your .gitignore so sensitive credentials never get pushed to public or shared repositories.",
+    "image": null,
     "authorId": 1,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -51,6 +57,7 @@
     "id": 7,
     "title": "Handling Async Errors Cleanly in JavaScript",
     "body": "Wrapping async/await operations in try/catch blocks—or forwarding errors to a centralized Express error-handling middleware—prevents unhandled promise rejections from crashing your Node.js server unexpectedly.",
+    "image": null,
     "authorId": 2,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -59,6 +66,7 @@
     "id": 8,
     "title": "Building Reusable UI Components Without Over-Engineering",
     "body": "Start by solving the immediate use case with clean props and sensible defaults. Abstracting a component too early often leads to bloated APIs that are harder to maintain than simply duplicating a few lines of markup.",
+    "image": null,
     "authorId": 3,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -67,6 +75,7 @@
     "id": 9,
     "title": "How to Optimize Images for Better Core Web Vitals",
     "body": "Serving appropriately sized WebP or AVIF images, setting explicit width and height attributes to prevent layout shifts, and lazy-loading offscreen assets can dramatically improve initial page load times.",
+    "image": null,
     "authorId": 4,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -75,6 +84,7 @@
     "id": 10,
     "title": "Testing Your REST Endpoints Effectively with Postman",
     "body": "Organize your API requests into collections with environment variables for base URLs and auth tokens. Writing quick test scripts for status codes and response shapes saves time whenever you refactor your backend.",
+    "image": null,
     "authorId": 5,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -83,6 +93,7 @@
     "id": 11,
     "title": "Choosing the Right Fabric for Performance Sportswear",
     "body": "Modern athletic wear relies on moisture-wicking polyester blends and four-way stretch elastane to keep athletes dry and unrestricted. Fabric GSM and breathability play a major role in overall comfort during high-intensity training.",
+    "image": null,
     "authorId": 1,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -91,6 +102,7 @@
     "id": 12,
     "title": "Why Custom Packaging Elevates Direct-to-Consumer Brands",
     "body": "The unboxing experience is often the first physical touchpoint a customer has with a brand. Thoughtful polybags, woven labels, and crisp hangtags reinforce perceived quality and encourage repeat purchases.",
+    "image": null,
     "authorId": 2,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -99,6 +111,7 @@
     "id": 13,
     "title": "A Quick Guide to Apparel Tech Packs for Manufacturing",
     "body": "A detailed tech pack eliminates guesswork during production. Including flat sketches, exact size charts, fabric weights, stitching types, and color codes ensures your manufacturer delivers accurate samples on the first try.",
+    "image": null,
     "authorId": 3,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -107,6 +120,7 @@
     "id": 14,
     "title": "Morning Routines That Actually Improve Focus",
     "body": "You don't need a two-hour checklist to have a productive morning. Drinking water, stepping outside for brief sunlight, and tackling your single hardest task before checking messages goes a long way.",
+    "image": null,
     "authorId": 4,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -115,6 +129,7 @@
     "id": 15,
     "title": "Simple Strategies for Consistent Strength Training",
     "body": "Progressive overload doesn't always mean adding more weight to the bar. Focusing on controlled tempo, cleaner form, or an extra rep each week builds lasting strength while lowering your risk of injury.",
+    "image": null,
     "authorId": 5,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -123,6 +138,7 @@
     "id": 16,
     "title": "Screen Printing vs. Sublimation: Which Should You Choose?",
     "body": "Sublimation dyes ink directly into polyester fibers for vibrant, all-over prints that never crack or peel, making it ideal for team jerseys. Screen printing works best for bold graphics on heavyweight cotton streetwear.",
+    "image": null,
     "authorId": 1,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -131,6 +147,7 @@
     "id": 17,
     "title": "How Good Documentation Saves Hours of Back-and-Forth",
     "body": "Whether you are writing a README for a repository or outlining project requirements for a client, clear documentation answers recurring questions upfront and keeps everyone aligned on the expected outcome.",
+    "image": null,
     "authorId": 2,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -139,6 +156,7 @@
     "id": 18,
     "title": "Balancing Speed and Quality Control in Small Batch Production",
     "body": "Short production runs allow brands to test new designs with lower risk. Setting up clear inline inspection checkpoints for stitching, measurements, and print alignment keeps defect rates low without slowing delivery.",
+    "image": null,
     "authorId": 3,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -147,6 +165,7 @@
     "id": 19,
     "title": "Minimalist Workspace Tweaks for Deep Work",
     "body": "Clearing unnecessary clutter from your desk, muting non-urgent desktop notifications, and using a simple timer for focused 45-minute sprints can noticeably reduce mental fatigue during long coding or design sessions.",
+    "image": null,
     "authorId": 4,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"
@@ -155,6 +174,7 @@
     "id": 20,
     "title": "Building Long-Term Trust with B2B Clients",
     "body": "Clear timelines, honest updates when challenges arise, and consistent delivery quality matter far more than flashy pitches. Clients remember partners who communicate proactively and follow through on their commitments.",
+    "image": null,
     "authorId": 5,
     "createdAt": "2026-12-23T06:05:00.000Z",
     "updatedAt": "2026-12-23T06:05:00.000Z"

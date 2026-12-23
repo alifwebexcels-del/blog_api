@@ -1,28 +1,38 @@
 const path = require("node:path");
 const { readFile, writeFile } = require("../utils/storage");
-const { write } = require("node:fs");
+const { getNextId } = require("../utils/helpers");
+const { title } = require("node:process");
+
 const DATA_FILE_PATH = path.join(__dirname, "../data/posts.json");
 
 async function getAllPosts() {
-  const posts = await readFile(DATA_FILE_PATH);
-  if (!Array.isArray(posts)) {
+  const allPosts = await readFile(DATA_FILE_PATH);
+  if (!Array.isArray(allPosts)) {
     throw new TypeError(`Data must be of type array`);
   }
-  return posts;
+  return allPosts;
 }
 
 async function getPostById(id) {
-  const posts = await readFile(DATA_FILE_PATH);
+  const allPosts = await readFile(DATA_FILE_PATH);
 
-  if (!Array.isArray(posts)) {
+  if (!Array.isArray(allPosts)) {
     throw new TypeError(`Data must be of type array`);
   }
 
-  const requestedPost = posts.find((post) => post?.id === id);
+  const requestedPostIndex = allPosts.findIndex((post) => post?.id === id);
 
-  if (!requestedPost) {
-    throw new Error(`No Post found for Id => ${id}`);
+  if (requestedPostIndex === -1) {
+    throw new Error(`No post found against id => ${id}`);
   }
+
+  const requestedPost = allPosts[requestedPostIndex];
+
+  // const requestedPost = allPosts.find((post) => post?.id === id);
+
+  // if (!requestedPost) {
+  //   throw new Error(`No Post found for Id => ${id}`);
+  // }
 
   return requestedPost;
 }
@@ -79,7 +89,40 @@ async function deletePostById(id) {
 
   await writeFile(DATA_FILE_PATH, updatedPosts);
 
-  return {success: true,};
+  return { success: true };
 }
 
-module.exports = { getAllPosts, getPostById, editPostById, deletePostById };
+async function createPost(postData) {
+  const allPosts = await readFile(DATA_FILE_PATH);
+
+  if (!Array.isArray(allPosts)) {
+    throw new TypeError(`Posts must be of type array`);
+  }
+
+  const newPostId = getNextId(allPosts);
+  const now = new Date().toISOString();
+
+  const newPost = {
+    id: newPostId,
+    title: postData?.title,
+    body: postData?.body,
+    image: null,
+    authorId: postData?.authorId,
+    createdAt: now,
+    updatedAt: null,
+  };
+
+  const updatedPosts = [...allPosts, newPost];
+
+  await writeFile(DATA_FILE_PATH, updatedPosts);
+
+  return newPost;
+}
+
+module.exports = {
+  getAllPosts,
+  getPostById,
+  editPostById,
+  deletePostById,
+  createPost,
+};
