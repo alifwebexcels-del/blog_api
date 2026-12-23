@@ -1,8 +1,5 @@
 const path = require("node:path");
 const { readFile, writeFile } = require("../utils/storage");
-const { post } = require("../app");
-const { title } = require("node:process");
-const { write } = require("node:fs");
 const DATA_FILE_PATH = path.join(__dirname, "../data/posts.json");
 
 async function getAllPosts() {

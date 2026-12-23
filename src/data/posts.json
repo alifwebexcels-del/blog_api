@@ -33,11 +33,11 @@
   },
   {
     "id": 5,
-    "title": "Understanding HTTP Status Codes in Backend Development",
+    "title": "Understanding HTTP Status Codes in Backend Development => { Updated }",
     "body": "Returning accurate status codes—like 201 for created resources, 400 for bad input, 404 for missing records, and 500 for server errors—helps frontend clients handle responses predictably and simplifies API debugging.",
     "authorId": 5,
     "createdAt": "2026-12-23T06:05:00.000Z",
-    "updatedAt": "2026-12-23T06:05:00.000Z"
+    "updatedAt": "2026-12-23T07:06:18.896Z"
   },
   {
     "id": 6,
