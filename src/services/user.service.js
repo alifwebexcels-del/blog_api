@@ -40,6 +40,30 @@ async function createUser(userData) {
   return newUser;
 }
 
+async function getUserById(id) {
+  const allUsers = await readFile(DATA_FILE_PATH);
+
+  if (!Array.isArray(allUsers)) {
+    throw new TypeError(`Data must be of type array`);
+  }
+
+  const requestedUserIndex = allUsers.findIndex((user) => user?.id === id);
+
+  if (requestedUserIndex === -1) {
+    throw new Error(`No post found against id => ${id}`);
+  }
+
+  const requestedUser = allUsers[requestedUserIndex];
+
+  // const requestedPost = allPosts.find((post) => post?.id === id);
+
+  // if (!requestedPost) {
+  //   throw new Error(`No Post found for Id => ${id}`);
+  // }
+
+  return requestedUser;
+}
+
 async function deleteUserById(id) {
   const allUsers = await readFile(DATA_FILE_PATH);
 
@@ -58,4 +82,4 @@ async function deleteUserById(id) {
   await writeFile(DATA_FILE_PATH, updatedUsers);
 }
 
-module.exports = { getAllUsers, createUser, deleteUserById };
+module.exports = { getAllUsers, createUser, deleteUserById, getUserById };

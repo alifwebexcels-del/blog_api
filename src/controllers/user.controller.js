@@ -2,6 +2,7 @@ const {
   getAllUsers: getUsers,
   createUser: createNewUser,
   deleteUserById,
+  getUserById: getUser,
 } = require("../services/user.service");
 
 async function getAllUsers(req, res, next) {
@@ -17,9 +18,25 @@ async function getAllUsers(req, res, next) {
 }
 
 async function getUserById(req, res, next) {
-  return res
-    .status(200)
-    .json({ message: "This is users/id controller function." });
+  try {
+    const userId = Number(req.params?.id);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Id must be a positive integer",
+      });
+    }
+
+    const requestedUser = await getUser(userId);
+
+    return res.status(200).json({
+      success: true,
+      data: requestedUser,
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 async function createUser(req, res, next) {
   try {
@@ -87,7 +104,7 @@ async function deleteUser(req, res, next) {
       message: "User Deleted Successfully",
     });
   } catch (error) {
-    console.log(error)
+    console.log(error);
     next(error);
   }
   // return res
