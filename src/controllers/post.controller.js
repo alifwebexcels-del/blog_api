@@ -3,24 +3,20 @@ const {
   getPostById: getPost,
 } = require("../services/post.service");
 
-async function getAllPosts(req, res) {
+async function getAllPosts(req, res, next) {
   try {
     const data = await getPosts();
-
-    if (!Array.isArray(data)) {
-      throw new TypeError(`Data must be of type array`);
-    }
-
     return res.status(200).json({
       success: true,
       data: data,
     });
   } catch (error) {
     console.log(error);
+    next(error);
   }
 }
 
-async function getPostById(req, res) {
+async function getPostById(req, res, next) {
   try {
     const postId = Number(req.params?.id);
 
@@ -33,19 +29,13 @@ async function getPostById(req, res) {
 
     const requestedPost = await getPost(postId);
 
-    if (!requestedPost) {
-      return res.status(404).json({
-        success: false,
-        message: `No post found for id => ${postId}`,
-      });
-    }
-
     return res.status(200).json({
       success: true,
-      message: requestedPost,
+      data: requestedPost,
     });
   } catch (error) {
     console.log(error);
+    next(error);
   }
 }
 
