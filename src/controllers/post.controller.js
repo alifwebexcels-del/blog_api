@@ -57,7 +57,7 @@ async function updatePost(req, res, next) {
       });
     }
 
-    const { title, body } = req.body;
+    const { title, body } = req.body ?? {};
 
     if (
       typeof title !== "string" ||
@@ -71,18 +71,21 @@ async function updatePost(req, res, next) {
       });
     }
 
-    const postData = { title, body };
+    const postData = {
+      title: title.trim(),
+      body: body.trim(),
+    };
 
     const updatedPost = await editPost(postId, postData);
 
     if (!updatedPost) {
-      return res.status(500).json({
+      return res.status(404).json({
         success: false,
         message: "Failed to update the post",
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       data: updatedPost,
     });
