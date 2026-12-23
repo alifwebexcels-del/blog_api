@@ -1,6 +1,7 @@
 const {
   getAllPosts: getPosts,
   getPostById: getPost,
+  editPostById: editPost,
 } = require("../services/post.service");
 
 async function getAllPosts(req, res, next) {
@@ -45,10 +46,49 @@ async function createPost(req, res) {
     .json({ message: "This is create posts controller function." });
 }
 
-async function updatePost(req, res) {
-  return res
-    .status(200)
-    .json({ message: "This is update posts controller function." });
+async function updatePost(req, res, next) {
+  try {
+    const postId = Number(req.params?.id);
+
+    if (!Number.isSafeInteger(postId) || postId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Id must be a positive integer",
+      });
+    }
+
+    const { title, body } = req.body;
+
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof body !== "string" ||
+      !body.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Title and body must be non-empty strings",
+      });
+    }
+
+    const postData = { title, body };
+
+    const updatedPost = await editPost(postId, postData);
+
+    if (!updatedPost) {
+      return res.status(500).json({
+        success: false,
+        message: "Failed to update the post",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: updatedPost,
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
 async function deletePost(req, res) {

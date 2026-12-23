@@ -26,4 +26,8 @@ async function getPostById(id) {
   return requestedPost;
 }
 
-module.exports = { getAllPosts, getPostById };
+async function editPostById(id, postData) {
+  const posts = await readFile(DATA_FILE_PATH);
+}
+
+module.exports = { getAllPosts, getPostById, editPostById };
