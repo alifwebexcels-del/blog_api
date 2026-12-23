@@ -1,7 +1,8 @@
 const {
   getAllPosts: getPosts,
   getPostById: getPost,
-  editPostById: editPost,
+  editPostById,
+  deletePostById,
 } = require("../services/post.service");
 
 async function getAllPosts(req, res, next) {
@@ -76,7 +77,7 @@ async function updatePost(req, res, next) {
       body: body.trim(),
     };
 
-    const updatedPost = await editPost(postId, postData);
+    const updatedPost = await editPostById(postId, postData);
 
     if (!updatedPost) {
       return res.status(404).json({
@@ -94,10 +95,33 @@ async function updatePost(req, res, next) {
   }
 }
 
-async function deletePost(req, res) {
-  return res
-    .status(200)
-    .json({ message: "This is delete posts controller function." });
+async function deletePost(req, res, next) {
+  try {
+    const postId = Number(req.params?.id);
+
+    if (!Number.isSafeInteger(postId) || postId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Id must be positive integer",
+      });
+    }
+
+    const deleteResponse = await deletePostById(postId);
+
+    if (deleteResponse?.success !== true) {
+      return res.status(500).json({
+        success: false,
+        message: "Something went wrong.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Post deleted successfully",
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
 module.exports = {

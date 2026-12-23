@@ -1,5 +1,6 @@
 const path = require("node:path");
 const { readFile, writeFile } = require("../utils/storage");
+const { write } = require("node:fs");
 const DATA_FILE_PATH = path.join(__dirname, "../data/posts.json");
 
 async function getAllPosts() {
@@ -61,4 +62,24 @@ async function editPostById(id, postData) {
   return newPost;
 }
 
-module.exports = { getAllPosts, getPostById, editPostById };
+async function deletePostById(id) {
+  const allPosts = await readFile(DATA_FILE_PATH);
+
+  if (!Array.isArray(allPosts)) {
+    throw new TypeError(`Data must be of type array`);
+  }
+
+  const targetIndex = allPosts.findIndex((post) => post?.id === id);
+
+  if (targetIndex === -1) {
+    throw new Error(`No post found against id => ${id}`);
+  }
+
+  const updatedPosts = allPosts.filter((post) => post?.id !== id);
+
+  await writeFile(DATA_FILE_PATH, updatedPosts);
+
+  return {success: true,};
+}
+
+module.exports = { getAllPosts, getPostById, editPostById, deletePostById };
