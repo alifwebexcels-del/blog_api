@@ -1,8 +1,17 @@
-async function getAllUsers(req, res) {
-  return res
-    .status(200)
-    .json({ message: "This is users controller function." });
+const { getAllUsers: getUsers } = require("../services/user.service");
+
+async function getAllUsers(req, res, next) {
+  try {
+    const users = await getUsers();
+    return res.status(200).json({
+      success: true,
+      data: users,
+    });
+  } catch (error) {
+    next(error);
+  }
 }
+
 async function getUserById(req, res) {
   return res
     .status(200)

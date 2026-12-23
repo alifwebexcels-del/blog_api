@@ -1,7 +1,6 @@
 const path = require("node:path");
 const { readFile, writeFile } = require("../utils/storage");
 const { getNextId } = require("../utils/helpers");
-const { title } = require("node:process");
 
 const DATA_FILE_PATH = path.join(__dirname, "../data/posts.json");
 

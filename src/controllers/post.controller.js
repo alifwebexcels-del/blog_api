@@ -6,6 +6,60 @@ const {
   createPost: createNewPost,
 } = require("../services/post.service");
 
+const { getAllUsers } = require("../services/user.service");
+
+async function createPost(req, res, next) {
+  try {
+    const { authorId, title, body } = req.body ?? {};
+    const parsedAuthorId = Number(authorId);
+
+    if (!Number.isSafeInteger(parsedAuthorId) || parsedAuthorId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "AuthorId must be an positive integer",
+      });
+    }
+
+    const allUsers = await getAllUsers();
+
+    const userExists = allUsers.find((user) => user?.id === parsedAuthorId);
+
+    if (!userExists) {
+      return res.status(404).json({
+        success: false,
+        message: `No author found against id => ${parsedAuthorId}`,
+      });
+    }
+
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof body !== "string" ||
+      !body.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Title and body must be non-empty strings",
+      });
+    }
+
+    const postData = {
+      authorId: parsedAuthorId,
+      title: title.trim(),
+      body: body.trim(),
+    };
+
+    const createdPost = await createNewPost(postData);
+
+    return res.status(201).json({
+      success: true,
+      data: createdPost,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 async function getAllPosts(req, res, next) {
   try {
     const data = await getPosts();
@@ -34,47 +88,6 @@ async function getPostById(req, res, next) {
     return res.status(200).json({
       success: true,
       data: requestedPost,
-    });
-  } catch (error) {
-    next(error);
-  }
-}
-
-async function createPost(req, res, next) {
-  try {
-    const { authorId, title, body } = req.body ?? {};
-    const parsedAuthorId = Number(authorId);
-
-    if (!Number.isSafeInteger(parsedAuthorId) || parsedAuthorId <= 0) {
-      return res.status(400).json({
-        success: false,
-        message: "AuthorId must be an positive integer",
-      });
-    }
-
-    if (
-      typeof title !== "string" ||
-      !title.trim() ||
-      typeof body !== "string" ||
-      !body.trim()
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Title and body must be non-empty strings",
-      });
-    }
-
-    const postData = {
-      authorId: parsedAuthorId,
-      title: title.trim(),
-      body: body.trim(),
-    };
-
-    const createdPost = await createNewPost(postData);
-
-    return res.status(201).json({
-      success: true,
-      data: createdPost,
     });
   } catch (error) {
     next(error);
