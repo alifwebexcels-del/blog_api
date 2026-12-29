@@ -1,6 +1,7 @@
 const path = require("node:path");
 const { readFile, writeFile } = require("../utils/storage");
 const { getNextId } = require("../utils/helpers");
+const { getAllUsers } = require("../services/user.service");
 
 const DATA_FILE_PATH = path.join(__dirname, "../data/posts.json");
 
@@ -92,6 +93,18 @@ async function deletePostById(id) {
 }
 
 async function createPost(postData) {
+  const allUsers = await getAllUsers();
+
+  if (!Array.isArray(allUsers)) {
+    throw new TypeError(`Users must be of type array`);
+  }
+
+  const author = allUsers.find((user) => user?.id === postData?.authorId);
+
+  if (!author) {
+    throw new Error(`Author not found against id => ${postData?.authorId}`);
+  }
+
   const allPosts = await readFile(DATA_FILE_PATH);
 
   if (!Array.isArray(allPosts)) {

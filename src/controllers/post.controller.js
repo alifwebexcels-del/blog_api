@@ -6,7 +6,7 @@ const {
   createPost: createNewPost,
 } = require("../services/post.service");
 
-const { getAllUsers } = require("../services/user.service");
+
 
 async function createPost(req, res, next) {
   try {
@@ -17,17 +17,6 @@ async function createPost(req, res, next) {
       return res.status(400).json({
         success: false,
         message: "AuthorId must be an positive integer",
-      });
-    }
-
-    const allUsers = await getAllUsers();
-
-    const userExists = allUsers.find((user) => user?.id === parsedAuthorId);
-
-    if (!userExists) {
-      return res.status(404).json({
-        success: false,
-        message: `No author found against id => ${parsedAuthorId}`,
       });
     }
 

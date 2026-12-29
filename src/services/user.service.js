@@ -11,7 +11,21 @@ async function getAllUsers() {
     throw new TypeError("User must be an array");
   }
 
-  return allUsers;
+  const reducedArray = allUsers.reduce((arr, user) => {
+    const reducedUser = {
+      id: user?.id,
+      name: user?.name,
+      email: user?.email,
+      createdAt: user?.createdAt,
+      updatedAt: user?.updatedAt,
+    };
+
+    arr.push(reducedUser);
+
+    return arr;
+  }, []);
+
+  return reducedArray;
 }
 
 async function createUser(userData) {
