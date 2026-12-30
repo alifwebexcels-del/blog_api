@@ -1,4 +1,5 @@
 const express = require("express");
+const { asyncHandler } = require("../utils/asyncHandler");
 
 const {
   getAllUsers,
@@ -11,13 +12,13 @@ const {
 const userRoutes = express.Router();
 
 //! GET REQUESTS
-userRoutes.get("/", getAllUsers);
-userRoutes.get("/:id", getUserById);
+userRoutes.get("/", asyncHandler(getAllUsers));
+userRoutes.get("/:id", asyncHandler(getUserById));
 //! POST REQUESTS
-userRoutes.post("/", createUser);
+userRoutes.post("/", asyncHandler(createUser));
 //! PUT REQUESTS
-userRoutes.put("/:id", updateUser);
+userRoutes.put("/:id", asyncHandler(updateUser));
 //! DELETE REQUESTS
-userRoutes.delete("/:id", deleteUser);
+userRoutes.delete("/:id", asyncHandler(deleteUser));
 
 module.exports = userRoutes;

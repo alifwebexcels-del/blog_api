@@ -1,4 +1,5 @@
 const express = require("express");
+const { asyncHandler } = require("../utils/asyncHandler");
 
 const {
   getAllPosts,
@@ -7,7 +8,6 @@ const {
   updatePost,
   deletePost,
 } = require("../controllers/post.controller");
-const { asyncHandler } = require("../utils/asyncHandler");
 
 const postRoutes = express.Router();
 

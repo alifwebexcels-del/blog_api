@@ -6,8 +6,6 @@ const {
   createPost: createNewPost,
 } = require("../services/post.service");
 
-const { asyncHandler } = require("../utils/asyncHandler");
-
 async function createPost(req, res, next) {
   try {
     const { authorId, title, body } = req.body ?? {};
@@ -48,30 +46,6 @@ async function createPost(req, res, next) {
     next(error);
   }
 }
-
-// async function getAllPosts(req, res, next) {
-// try {
-//   const data = await getPosts();
-//   return res.status(200).json({
-//     success: true,
-//     data: data,
-//   });
-// } catch (error) {
-//   next(error);
-// }
-
-//   const data = asyncHandler(getPosts());
-//   if (!data) {
-//     return res.status(404).json({
-//       success: false,
-//       message: "No Data Found!.",
-//     });
-//   }
-//   return res.status(200).json({
-//     success: true,
-//     data: data,
-//   });
-// }
 
 async function getAllPosts(req, res, next) {
   const data = await getPosts();
